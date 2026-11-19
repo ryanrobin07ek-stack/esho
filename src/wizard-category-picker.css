@@ -186,17 +186,3 @@
 .website-wizard-product-row.website-wizard-store-row > strong {
   grid-column: auto;
 }
-
-/* Product form: the optional "What type of product is this?" search. */
-.product-taxonomy-add-panel [data-taxonomy-type-title] {
-  font-size: 0.9rem;
-}
-
-.product-category-pill button[hidden] {
-  display: none;
-}
-
-/* The picker's hints are guidance, not errors. */
-#website-wizard-product-form [data-taxonomy-status] {
-  color: #5f6670;
-}

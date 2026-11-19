@@ -162,12 +162,13 @@ export function createProductTaxonomyFields({
     data-initial-category-name="${escapeHtml(categoryName)}"
     data-initial-custom-category="${escapeHtml(customCategory)}"
     data-initial-attributes="${escapeHtml(JSON.stringify(attributes))}">
+    ${storeCategoryFieldName ? '<span class="product-category-heading">Category</span>' : ''}
     <div class="product-category-pill">
       ${storeCategoryFieldName ? `<label><select aria-label="Category" name="${escapeHtml(storeCategoryFieldName)}" data-store-category-select>
         <option value="">Choose a category</option>${categoryOptions}
       </select></label>` : ''}
       <button type="button" data-taxonomy-add-open>Add</button>
-      ${storeCategoryFieldName ? '<button type="button" data-taxonomy-type-open hidden>Attributes</button>' : ''}
+      ${storeCategoryFieldName ? '<button type="button" data-taxonomy-type-open>Attributes</button>' : ''}
     </div>
     <div class="product-taxonomy-add-panel" data-taxonomy-add-panel hidden>
       <strong data-taxonomy-type-title hidden>What type of product is this?</strong>
@@ -356,10 +357,6 @@ export function bindProductTaxonomyFields(root = document, taxonomyPromiseOverri
       customOffer.innerHTML = `<button type="button" data-taxonomy-add-custom>Add “${escapeHtml(search.value.trim())}” as my category</button>`;
     };
 
-    const syncTypeButton = () => {
-      if (typeOpen) typeOpen.hidden = !customCategoryInput.value;
-    };
-
     const openPanel = mode => {
       if (!addPanel) return;
       pickMode = mode;
@@ -384,12 +381,12 @@ export function bindProductTaxonomyFields(root = document, taxonomyPromiseOverri
       results.innerHTML = '';
       customOffer.innerHTML = '';
       if (addPanel) addPanel.hidden = true;
-      selected.innerHTML = `<span>${escapeHtml(customCategory)}</span><small>Type: ${escapeHtml(category.name)}</small><button type="button" data-taxonomy-clear>Clear</button>`;
+      // The shop category is already in the Category field, so the chip only names the type.
+      selected.innerHTML = `<span>Type: ${escapeHtml(category.name)}</span><button type="button" data-taxonomy-clear aria-label="Clear the product type">Clear</button>`;
       attributeFields.innerHTML = '';
       renderAttributeFields(attributeFields, category, attributesById, initialAttributes);
       initialAttributes = [];
       status.textContent = 'Set any applicable attributes; they are optional.';
-      syncTypeButton();
       announceChange();
     };
 
@@ -407,7 +404,6 @@ export function bindProductTaxonomyFields(root = document, taxonomyPromiseOverri
       if (category) renderAttributeFields(attributeFields, category, attributesById, initialAttributes);
       initialAttributes = [];
       status.textContent = category ? 'Set any applicable attributes; they are optional.' : 'Search by category name to choose a standard category.';
-      syncTypeButton();
       announceChange();
     };
 
@@ -429,7 +425,8 @@ export function bindProductTaxonomyFields(root = document, taxonomyPromiseOverri
       search.value = '';
       results.innerHTML = '';
       customOffer.innerHTML = '';
-      selected.innerHTML = `<span>Custom: ${escapeHtml(customCategory)}</span>${closest
+      // A shop category picked from the Category field needs no chip repeating its own name.
+      selected.innerHTML = !guess && typeOpen ? '' : `<span>Custom: ${escapeHtml(customCategory)}</span>${closest
         ? `<small>Attributes from ${escapeHtml(closest.fullName)}</small>`
         : ''}<button type="button" data-taxonomy-clear>Clear</button>`;
       attributeFields.innerHTML = '';
@@ -438,7 +435,6 @@ export function bindProductTaxonomyFields(root = document, taxonomyPromiseOverri
       status.textContent = closest
         ? `Using the standard attributes for ${closest.name}. Tap Attributes to pick a different type.`
         : typeOpen ? 'Optional: tap Attributes and say what type of product this is.' : 'This custom category will be saved with the product.';
-      syncTypeButton();
       announceChange();
     };
 
