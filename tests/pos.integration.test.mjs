@@ -1214,7 +1214,7 @@ test('new-website workspace keeps Store import and web-product actions without r
   assert.match(websitesNavigation, /title: "New web", route: "\/account\/web\/studio\/websites\/webmaker"[\s\S]*?title: "Add"[\s\S]*?title: "Website editor"/);
   assert.doesNotMatch(pageSource, /Theme Studio/, 'The website editor is Litrus Mixer; no screen should still be called Theme Studio.');
   assert.match(pageSource, /website-management-new" href="\/account\/web\/studio\/websites\/webmaker" data-start-new-website>\+ New web/);
-  assert.match(pageSource, /renderNewWebsiteProducts\(\)[\s\S]*?id="website-wizard-load-store">Add from Store[\s\S]*?id="website-wizard-create-product">Add web product[\s\S]*?id="website-wizard-product-form"[\s\S]*?id="website-wizard-store-picker"/);
+  assert.match(pageSource, /renderNewWebsiteProducts\(\)[\s\S]*?id="website-wizard-create-product">Add product[\s\S]*?id="website-wizard-load-store">Add from Store[\s\S]*?data-wizard-add-category[^>]*>Add category[\s\S]*?id="website-wizard-store-picker"[\s\S]*?id="website-wizard-product-form"/);
   assert.match(pageSource, /const litrusBuilderRoute = "\/account\/web\/site\?new=1&edit=1&theme=litrus-mixer";[\s\S]*?id="website-wizard-go-builder"[\s\S]*?Go to web builder[\s\S]*?Choose products from Store/);
   assert.match(pageSource, /postRenderSetup\(path, params\) \{[\s\S]*?path === "\/account\/web\/studio\/websites\/webmaker"[\s\S]*?this\.bindWebsiteBuilderEvents\(\)/);
   assert.doesNotMatch(pageSource, /renderWebsiteBuilderCatalog|renderWebsiteThemes\(|renderWebsiteThemeChoices|NEW WEBSITE · STEP [12] OF 3|Use your Store catalog|Continue to choose a theme|Choose a storefront theme/);
