@@ -1632,7 +1632,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .cgw.litrus-categories>.sole-category-heading{margin:0 0 24px}
 .cgw>h2{font-family:var(--font-head);margin-bottom:30px;font-size:2rem}
 :root{ --reveal-hidden-transform: translate(0) scale(1); }
-html:not(.reveal-js) .reveal{ opacity: 1 !important; filter: none !important; transform: none !important; }
+html:not(.reveal-js) .reveal{ opacity: 1 !important; filter: none !important; transform: none !important; clip-path: none !important; }
 .reveal{ opacity: 0; transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); will-change: transform, opacity; }
 .rev-up{ transform: translateY(80px); }
 .rev-down{ transform: translateY(-80px); }
@@ -7741,6 +7741,15 @@ previewFrame.addEventListener('load',()=>{
   const keys=['data-action','data-act','data-product-id','data-pid','data-add'];
   const match=[...previewSource.querySelectorAll('[data-action],[data-act],[data-add]')].find(item=>keys.every(key=>item.getAttribute(key)===action.getAttribute(key)));
   if(match)match.click();
+ });
+ // Like the published site: a tap anywhere on a product card (its photo, most of all) opens the
+ // product. Only the small name link did before, so on a phone products would not open at all.
+ doc.addEventListener('click',event=>{
+  if(event.defaultPrevented||!RT)return;
+  const target=event.target;if(!target||!target.closest)return;
+  const card=target.closest('.sole-product[data-pid]');
+  if(!card||target.closest('button,input,select,textarea,[data-go],[data-action],[data-act],[data-add]'))return;
+  event.preventDefault();RT.go('p/'+card.dataset.pid);
  });
 });
 if(window.ResizeObserver)new ResizeObserver(layoutPreview).observe(previewViewport);else window.addEventListener('resize',layoutPreview);
