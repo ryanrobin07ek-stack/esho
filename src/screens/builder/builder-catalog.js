@@ -109,6 +109,9 @@ export const litrusMixerCatalog = {
       categoryIds.set(name.toLocaleLowerCase(), id);
       return { ...(existing || {}), id, name };
     });
+    // Products whose options and attribute prices the builder's product editor changed. For these the
+    // builder's lists are the truth, so an empty list means the owner removed them.
+    const choicesFromBuilder = new Set();
     const builderProducts = data.products.map((item, index) => {
       const name = String(item?.name || "").trim();
       const price = Number(item?.price);
@@ -133,9 +136,12 @@ export const litrusMixerCatalog = {
         ? item.media_type
         : original?.media_type || "image";
       const durationMinutes = Number(item.duration_minutes);
+      const id = original?.id ?? Date.now() + categories.length + index;
+      const sentChoices = Array.isArray(item.options);
+      if (sentChoices) choicesFromBuilder.add(String(id));
       return {
         ...(original || {}),
-        id: original?.id ?? Date.now() + categories.length + index,
+        id,
         name,
         price,
         description: String(item.description || "").slice(0, 2000),
@@ -155,8 +161,9 @@ export const litrusMixerCatalog = {
         category_names: categoryNames.filter(name => categoryIds.has(name.toLocaleLowerCase())),
         sizes: Array.isArray(item.sizes) ? item.sizes : original?.sizes || [],
         colors: Array.isArray(item.colors) ? item.colors : original?.colors || [],
-        option1_name: item.option1_name || original?.option1_name || "",
-        option2_name: item.option2_name || original?.option2_name || "",
+        ...(sentChoices
+          ? { options: item.options.slice(0, 4), option1_name: String(item.option1_name || ""), option2_name: String(item.option2_name || "") }
+          : { option1_name: item.option1_name || original?.option1_name || "", option2_name: item.option2_name || original?.option2_name || "" }),
         variants: Array.isArray(item.variants) ? item.variants.slice(0, 100) : original?.variants || [],
         taxonomy_category_id: item.taxonomy_category_id ?? original?.taxonomy_category_id ?? null,
         taxonomy_category_name: item.taxonomy_category_name || original?.taxonomy_category_name || "",
@@ -165,7 +172,7 @@ export const litrusMixerCatalog = {
           ? item.taxonomy_attributes
           : original?.taxonomy_attributes || [],
         priced_attributes: Array.isArray(item.priced_attributes)
-          ? item.priced_attributes
+          ? item.priced_attributes.slice(0, 5)
           : original?.priced_attributes || [],
         stock: Math.max(0, Number(original?.stock) || 0),
         status: original?.status || "active"
@@ -224,8 +231,10 @@ export const litrusMixerCatalog = {
       // from the draft instead of being dropped on every autosave.
       draft.products = builderProducts.map(product => {
         const previous = previousDraftProducts.get(String(product.id));
-        // Litrus does not carry options, so an empty list from it means "not sent", not "removed".
-        const keep = (value, fallback) => Array.isArray(value) && value.length ? value : fallback || [];
+        // Litrus sends options only for products whose options its editor changed. For the others an
+        // empty list means "not sent", not "removed".
+        const fromBuilder = choicesFromBuilder.has(String(product.id));
+        const keep = (value, fallback) => fromBuilder ? value || [] : Array.isArray(value) && value.length ? value : fallback || [];
         return {
           ...(previous || {}),
           id: product.id,
@@ -235,8 +244,9 @@ export const litrusMixerCatalog = {
           stock: product.stock,
           description: product.description,
           images: product.images,
-          option1_name: product.option1_name || previous?.option1_name || "",
-          option2_name: product.option2_name || previous?.option2_name || "",
+          option1_name: fromBuilder ? product.option1_name : product.option1_name || previous?.option1_name || "",
+          option2_name: fromBuilder ? product.option2_name : product.option2_name || previous?.option2_name || "",
+          ...(fromBuilder ? { options: product.options, priced_attributes: product.priced_attributes } : {}),
           sizes: keep(product.sizes, previous?.sizes),
           colors: keep(product.colors, previous?.colors),
           variants: keep(product.variants, previous?.variants),

@@ -3015,3 +3015,94 @@ test("a published product with three options is still sellable", () => {
     window.close();
   }
 });
+
+// The builder's own product editor edits options (name, values, a price change per value) and attribute
+// prices in the app's shape and limits, merging entries typed twice under one name.
+function mountChoiceEditor() {
+  const start = editor.indexOf("/* Options (size, colour...) and attribute prices in the product editor.");
+  const end = editor.indexOf("\ng('editProdAddOption').onclick", start);
+  assert.ok(start >= 0 && end > start, "the choice editor code was found");
+  const dom = new JSDOM('<div id="editProdOptions"></div><div id="editProdAttrs"></div><button id="editProdAddOption"></button><button id="editProdAddAttr"></button>',
+    { runScripts: "outside-only" });
+  dom.window.eval(`const g = id => document.getElementById(id);\n${editor.slice(start, end)}
+    window.choices = { load: litrusLoadChoices, read: litrusReadChoices,
+      set(options, attrs) { editingOptions = options; editingAttrs = attrs; } };`);
+  return dom;
+}
+
+test("Litrus product editor merges same-name options and keeps stock of combinations that still exist", () => {
+  const dom = mountChoiceEditor();
+  try {
+    const product = {
+      option1_name: "Size",
+      variants: [
+        { id: '["40",""]', option1_name: "Size", option1_value: "40", size: "40", color: "", price: null, stock: 3 },
+        { id: '["42",""]', option1_name: "Size", option1_value: "42", size: "42", color: "", price: 2600, stock: 1 }
+      ],
+      priced_attributes: [{ attributeId: "gid://a/1", attributeName: "Material", values: [{ valueId: "v1", value: "Leather", priceDelta: 500 }] }]
+    };
+    dom.window.choices.load(product);
+    assert.equal(dom.window.document.querySelectorAll("#editProdOptions .edit-choice").length, 1,
+      "an older product's options are read from its variants");
+    dom.window.choices.set(
+      [{ name: "Size", values: [{ value: "40", priceDelta: "" }, { value: "42", priceDelta: "200" }] },
+       { name: " size ", values: [{ value: "42", priceDelta: "999" }, { value: "44", priceDelta: "+300" }] }],
+      [{ name: "material", values: [{ value: "leather", priceDelta: "650" }, { value: "Canvas", priceDelta: "" }] }]
+    );
+    const result = plain(dom.window.choices.read(product));
+    assert.deepEqual(result.options, [{ name: "Size", values: [
+      { value: "40", priceDelta: 0 }, { value: "42", priceDelta: 200 }, { value: "44", priceDelta: 300 }] }],
+      "two options called Size become one, and the first price for a value wins");
+    assert.deepEqual(result.variants.map(variant => [variant.id, variant.option1_value, variant.price, variant.stock]),
+      [['["40",""]', "40", null, 3], ['["42",""]', "42", 2600, 1], ['["44",""]', "44", null, 0]],
+      "existing combinations keep their stock and own price; new ones start empty");
+    assert.deepEqual(result.priced_attributes, [{ attributeId: "gid://a/1", attributeName: "material", values: [
+      { valueId: "v1", value: "leather", priceDelta: 650 }, { valueId: "", value: "Canvas", priceDelta: 0 }] }],
+      "attribute prices keep their taxonomy ids");
+    assert.equal(result.option1_name, "Size");
+    assert.deepEqual(result.sizes, ["40", "42", "44"]);
+
+    const tooMany = Array.from({ length: 11 }, (_, index) => ({ value: "v" + index, priceDelta: "" }));
+    dom.window.choices.set([{ name: "A", values: tooMany }, { name: "B", values: tooMany }], []);
+    assert.throws(() => dom.window.choices.read(product), /121 combinations; the limit is 100/);
+    dom.window.choices.set([1, 2, 3, 4, 5].map(n => ({ name: "O" + n, values: [{ value: "x", priceDelta: "" }] })), []);
+    assert.throws(() => dom.window.choices.read(product), /up to 4 options/);
+    dom.window.choices.set([{ name: "", values: [{ value: "x", priceDelta: "" }] }], []);
+    assert.throws(() => dom.window.choices.read(product), /Give option 1 a name/);
+    dom.window.choices.set([{ name: "Size", values: [{ value: "x", priceDelta: "lots" }] }], []);
+    assert.throws(() => dom.window.choices.read(product), /valid price change for Size: x/);
+  } finally {
+    dom.window.close();
+  }
+});
+
+test("Litrus sends options and attribute prices back only for products its editor changed", () => {
+  const dom = mountCraftPayloadBuilder();
+  try {
+    const options = [{ name: "Size", values: [{ value: "S", priceDelta: 0 }] }];
+    dom.window.litrusSetCraftCatalog({
+      shop: { name: "Shop", currency: "KES" },
+      categories: [{ id: 1, name: "Home" }],
+      products: [
+        { id: 7, name: "Lamp", price: 20, category_names: ["Home"], images: [], option1_name: "Size", options,
+          variants: [{ id: '["S",""]', option1_name: "Size", option1_value: "S", stock: 2 }] },
+        { id: 8, name: "Rug", price: 30, category_names: ["Home"], images: [] }
+      ]
+    });
+    assert.equal(dom.window.probe.prods[0].option1_name, "Size", "older option names are kept for the editor");
+    let products = dom.window.litrusGetCraftPublishPayload().catalog.products;
+    assert.ok(!("options" in products[0]) && !("variants" in products[0]) && !("priced_attributes" in products[0]),
+      "an untouched product sends no option fields, so Craft keeps its own");
+    Object.assign(dom.window.probe.prods[1], {
+      choicesEdited: true, options: [{ name: "Colour", values: [{ value: "Red", priceDelta: 5 }] }], option1_name: "Colour", option2_name: "",
+      sizes: ["Red"], colors: [], variants: [{ id: '["Red",""]', option1_name: "Colour", option1_value: "Red", stock: 0 }], priced_attributes: []
+    });
+    products = dom.window.litrusGetCraftPublishPayload().catalog.products;
+    assert.deepEqual(plain(products[1].options), [{ name: "Colour", values: [{ value: "Red", priceDelta: 5 }] }]);
+    assert.equal(products[1].variants.length, 1);
+    assert.deepEqual(plain(products[1].priced_attributes), []);
+    assert.ok(!("options" in products[0]));
+  } finally {
+    dom.window.close();
+  }
+});

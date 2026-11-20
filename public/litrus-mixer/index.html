@@ -1940,6 +1940,7 @@ html.craft-integrated:not(.craft-ready) #app{visibility:hidden}
 #wz .ph{grid-column:1/3;display:flex;flex-wrap:wrap;gap:8px;align-items:center}#wz .ph .thumb{width:62px;height:62px;object-fit:cover;border-radius:10px;border:1px solid var(--ui-line,#ccc);background:var(--ui-bg,#f6f6f6)}#wz .ph button{padding:7px 12px;font-size:13px}#wz .ph .phmsg{flex:1 1 100%}
 #wz .done-box{background:var(--ui-bg,#f4f4f4);border-radius:12px;padding:14px;margin:12px 0}
 #wz .warn{color:#b3261e;font-size:13px}
+#wz .edit-choices{grid-column:1/-1;display:grid;gap:6px;margin:8px 0}#wz .edit-choices[hidden]{display:none!important}#wz .edit-choices>b{margin-top:4px}#wz .edit-choices>.hint{margin:0}#wz .edit-choices>button{justify-self:start}#wz .edit-choice{display:grid;gap:4px;padding:8px;border:1px solid var(--ui-line,#ccc);border-radius:10px}#wz .edit-choice>label{display:grid;gap:4px;margin:0}#wz .edit-choice>button{justify-self:start}#wz .edit-choice-prices{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}#wz .edit-choice-prices:empty{display:none}#wz .edit-choice-price{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;margin:0!important;font-weight:600}#wz .edit-choice-price span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#wz .edit-choice-price input{flex:0 0 96px!important;width:96px!important;height:44px;min-width:0}
 html.craft-integrated,html.craft-integrated body{height:100%;min-height:100%;overflow:hidden}
 html.craft-integrated{color-scheme:light}
 html.craft-integrated #app{position:relative;display:block;width:100%;height:100dvh;min-height:0;overflow:hidden}
@@ -2855,7 +2856,7 @@ html #store .sole-store .sole-product-grid.sole-product-grid.shop-settings-grid:
 <section class="wz-sec" data-step="2" hidden><h2 id="wCatalogHeading">Products &amp; categories</h2><p class="hint">Set up what you sell. Your changes appear in the storefront preview.</p>
 <div class="catalog-tabs" role="tablist" aria-label="Catalog screens"><button type="button" id="wProductsTabBtn" role="tab" aria-controls="wProductsPane" aria-selected="true">Products</button><button type="button" id="wCategoriesTabBtn" role="tab" aria-controls="wCategoriesPane" aria-selected="false">Categories</button><button type="button" id="wContentTabBtn" role="tab" aria-controls="wContentPane" aria-selected="false">Promos &amp; FAQs</button></div>
 <div class="catalog-pane" id="wProductsPane" role="tabpanel" aria-labelledby="wProductsTabBtn"><div class="catalog-head"><h3><span id="wProductsHeading">Your products</span> <span id="wProdsCount" class="catalog-count"></span></h3><button type="button" class="ghost" id="wAdd">+ Add a product</button></div><p class="hint" id="wProductsHint">Add products, photos, and the categories each one belongs to.</p>
-<div class="product-editor" id="productEditor" role="dialog" aria-modal="true" aria-labelledby="productEditorTitle" hidden><h3 id="productEditorTitle">Add product</h3><label id="editProdNameLabel"><span id="editProdNameLabelText">Product name</span><input id="editProdName" placeholder="e.g. Everyday sneakers" autocomplete="off"></label><label>Price<input id="editProdPrice" inputmode="decimal" placeholder="e.g. 4,500"></label><label id="editProdDurationWrap" hidden>Appointment duration<select id="editProdDuration"><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60" selected>1 hr</option><option value="75">1 hr 15 min</option><option value="90">1 hr 30 min</option><option value="105">1 hr 45 min</option><option value="120">2 hrs</option><option value="135">2 hrs 15 min</option><option value="150">2 hrs 30 min</option><option value="165">2 hrs 45 min</option><option value="180">3 hrs</option><option value="195">3 hrs 15 min</option><option value="210">3 hrs 30 min</option><option value="225">3 hrs 45 min</option><option value="240">4 hrs</option></select></label><label>Short description<textarea id="editProdDesc" rows="3" placeholder="What should customers know?"></textarea></label><label>Photo link (optional)<input id="editProdImageUrl" placeholder="Paste an image link"></label><div class="ph"><img id="editProdThumb" class="thumb" alt="" hidden><button type="button" class="ghost" id="editProdUpload">Upload photo</button><button type="button" class="ghost" id="editProdRemove" hidden>Remove photo</button><input type="file" id="editProdFile" accept="image/*" hidden><span id="editProdPhotoMsg" class="phmsg hint" role="status"></span></div><div><b>Categories</b><div id="editProdGroups" class="pc"></div></div><p id="editProdMsg" class="hint" role="status"></p><div class="row"><button type="button" id="editProdSave">Save product</button><button type="button" class="ghost" id="editProdCancel">Cancel</button></div></div><div id="wProds"></div></div>
+<div class="product-editor" id="productEditor" role="dialog" aria-modal="true" aria-labelledby="productEditorTitle" hidden><h3 id="productEditorTitle">Add product</h3><label id="editProdNameLabel"><span id="editProdNameLabelText">Product name</span><input id="editProdName" placeholder="e.g. Everyday sneakers" autocomplete="off"></label><label>Price<input id="editProdPrice" inputmode="decimal" placeholder="e.g. 4,500"></label><label id="editProdDurationWrap" hidden>Appointment duration<select id="editProdDuration"><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60" selected>1 hr</option><option value="75">1 hr 15 min</option><option value="90">1 hr 30 min</option><option value="105">1 hr 45 min</option><option value="120">2 hrs</option><option value="135">2 hrs 15 min</option><option value="150">2 hrs 30 min</option><option value="165">2 hrs 45 min</option><option value="180">3 hrs</option><option value="195">3 hrs 15 min</option><option value="210">3 hrs 30 min</option><option value="225">3 hrs 45 min</option><option value="240">4 hrs</option></select></label><label>Short description<textarea id="editProdDesc" rows="3" placeholder="What should customers know?"></textarea></label><label>Photo link (optional)<input id="editProdImageUrl" placeholder="Paste an image link"></label><div class="ph"><img id="editProdThumb" class="thumb" alt="" hidden><button type="button" class="ghost" id="editProdUpload">Upload photo</button><button type="button" class="ghost" id="editProdRemove" hidden>Remove photo</button><input type="file" id="editProdFile" accept="image/*" hidden><span id="editProdPhotoMsg" class="phmsg hint" role="status"></span></div><div><b>Categories</b><div id="editProdGroups" class="pc"></div></div><div id="editProdChoices" class="edit-choices"><b>Options</b><p class="hint">Such as size or colour: up to 4 options with 20 values each. A value can change the price.</p><div id="editProdOptions"></div><button type="button" class="ghost" id="editProdAddOption">+ Add option</button><b>Attribute prices</b><p class="hint">Charge more for a material or finish, for example Leather +500.</p><div id="editProdAttrs"></div><button type="button" class="ghost" id="editProdAddAttr">+ Add attribute price</button></div><p id="editProdMsg" class="hint" role="status"></p><div class="row"><button type="button" id="editProdSave">Save product</button><button type="button" class="ghost" id="editProdCancel">Cancel</button></div></div><div id="wProds"></div></div>
 <div class="catalog-pane" id="wCategoriesPane" role="tabpanel" aria-labelledby="wCategoriesTabBtn" hidden><h3>Your categories <span id="wCatCount" class="catalog-count"></span></h3><p class="hint" id="wCategoriesHint">Use clear groups such as Sneakers, Sandals, or New arrivals. Products can belong to more than one category.</p><div class="catadd"><input id="wCatNew" placeholder="Category name" autocomplete="off" aria-label="New category name"><button type="button" id="wCatAdd">Add category</button></div><div id="wCatChips" class="catchips"></div></div>
 <div class="catalog-pane" id="wContentPane" role="tabpanel" aria-labelledby="wContentTabBtn" hidden><h3>Homepage content</h3><p class="hint">Add promo banners, image-and-text stories, photo galleries or videos between shorter product groups. If this list is empty, starter content is shown automatically.</p>
 <div id="wContentScreenNav" class="catalog-tabs" role="tablist" aria-label="Homepage content screens" hidden><button type="button" id="wPromoScreenTab" role="tab" aria-controls="wPromoScreen" aria-selected="true">Promo</button><button type="button" id="wFaqScreenTab" role="tab" aria-controls="wFaqScreen" aria-selected="false">FAQs</button></div>
@@ -7341,7 +7342,7 @@ g('editProdImageUrl').value=(imgRef(editingImage)||/^data:image/i.test(editingIm
 g('editProdMsg').textContent='';g('editProdPhotoMsg').textContent='';
 g('editProdThumb').hidden=!imgSrc(editingImage);if(imgSrc(editingImage))g('editProdThumb').src=imgSrc(editingImage);
 g('editProdRemove').hidden=!editingImage;g('editProdUpload').textContent=imgRef(editingImage)?'Change photo':'Upload photo';
-g('editProdFile').value='';renderEditorGroups();g('productEditor').hidden=false;g('wAdd').style.display='none';g('editProdName').focus();
+g('editProdFile').value='';renderEditorGroups();g('editProdChoices').hidden=SHOP.offerType==='services';litrusLoadChoices(product);g('productEditor').hidden=false;g('wAdd').style.display='none';g('editProdName').focus();
 }
 // The editor shows one photo (the main one). Removing or replacing it must change images[] too, because the
 // owner app treats images[] as the truth; a cutout that is swapped for a normal photo stops being a cutout.
@@ -7363,7 +7364,143 @@ g('editProdFile').addEventListener('change',async()=>{const file=g('editProdFile
 g('editProdPhotoMsg').textContent='Loading photo...';try{const data=await shrinkImage(file,PRODUCT_PHOTO_MAX,PRODUCT_PHOTO_QUALITY),thumb=await shrinkImage(file,PRODUCT_THUMB_MAX,PRODUCT_THUMB_QUALITY),id='i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);if(stagedEditImageId){delete IMGS[stagedEditImageId];delete IMGS['t'+stagedEditImageId];await idbDel('imgs',stagedEditImageId);await idbDel('imgs','t'+stagedEditImageId)}stagedEditImageId=id;IMGS[id]=data;IMGS['t'+id]=thumb;editingImage='idb:'+id;try{await idbPut('imgs',id,data);await idbPut('imgs','t'+id,thumb);g('editProdPhotoMsg').textContent='Saved on this device.'}catch(e){g('editProdPhotoMsg').textContent='Photo is showing, but this browser would not save it for next time.'}g('editProdImageUrl').value='';g('editProdThumb').src=data;g('editProdThumb').hidden=false;g('editProdRemove').hidden=false;g('editProdUpload').textContent='Change photo'}catch(e){g('editProdPhotoMsg').textContent=(e&&e.message)||'Could not load that photo.'}});
 g('editProdRemove').onclick=()=>{if(stagedEditImageId){delete IMGS[stagedEditImageId];idbDel('imgs',stagedEditImageId);stagedEditImageId=''}editingImage='';g('editProdImageUrl').value='';g('editProdThumb').hidden=true;g('editProdRemove').hidden=true;g('editProdPhotoMsg').textContent='';g('editProdUpload').textContent='Upload photo'};
 g('editProdCancel').onclick=()=>{if(stagedEditImageId){delete IMGS[stagedEditImageId];idbDel('imgs',stagedEditImageId);stagedEditImageId=''}editingProductIndex=null;g('productEditor').hidden=true;g('editProdFile').value='';g('wAdd').style.display=prods.length>=MAX_PRODUCTS?'none':''};
-g('editProdSave').onclick=()=>{const name=g('editProdName').value.trim();if(!name){g('editProdMsg').textContent='Enter a '+(SHOP.offerType==='services'?'service':'product')+' name first.';g('editProdName').focus();return}const duration=Number(g('editProdDuration').value);if(SHOP.offerType==='services'&&(!Number.isSafeInteger(duration)||duration<15||duration>240||duration%15!==0)){g('editProdMsg').textContent='Enter a duration from 15 to 240 minutes in 15-minute increments.';g('editProdDuration').focus();return}const product={...(editingProductIndex===null?{clientKey:newClientKey()}:prods[editingProductIndex]),name,price:g('editProdPrice').value.trim(),desc:g('editProdDesc').value.trim(),ci:editingCategories.slice(),...litrusEditedPhotoFields(editingProductIndex===null?null:prods[editingProductIndex],editingOriginalImage,editingImage),...(SHOP.offerType==='services'?{duration_minutes:duration}:{})};if(editingProductIndex===null)prods.push(product);else prods[editingProductIndex]=product;stagedEditImageId='';editingProductIndex=null;g('productEditor').hidden=true;g('editProdFile').value='';drawProds();read();go()};
+/* Options (size, colour...) and attribute prices in the product editor. Same shape and limits as the app's
+   own product form (src/product-variants.js, src/attribute-pricing.js): up to 4 options of 20 values,
+   100 combinations, 5 priced attributes of 20 values, each value with a priceDelta. Options or attributes
+   typed twice under the same name are merged into one. */
+const LITRUS_MAX_OPTIONS=4,LITRUS_MAX_OPTION_VALUES=20,LITRUS_MAX_COMBINATIONS=100,LITRUS_MAX_PRICED_ATTRS=5,LITRUS_MAX_PRICE_DELTA=10000000;
+let editingOptions=[],editingAttrs=[],editingChoicesLoaded='';
+const litrusMoney=n=>Math.round(Number(n)*100)/100;
+function litrusUniqueValues(values){const seen=new Set();return values.map(v=>String(v??'').trim().slice(0,80)).filter(v=>{const k=v.toLocaleLowerCase();if(!v||seen.has(k))return false;seen.add(k);return true})}
+function litrusVariantValue(variant,n){
+ const named=variant&&variant['option'+n+'_value'];if(named!==undefined&&named!==null)return String(named);
+ if(n===1&&variant&&variant.size!=null)return String(variant.size);if(n===2&&variant&&variant.color!=null)return String(variant.color);return '';
+}
+// Reads a product's options however Craft saved them: an options list, or option names plus variants.
+function litrusSavedOptions(product){
+ const p=product||{},list=Array.isArray(p.options)?p.options:[];
+ if(list.length)return list.slice(0,LITRUS_MAX_OPTIONS).map((option,index)=>({
+  name:String(option&&(option.name??option.option_name)||'').trim().slice(0,80)||('Option '+(index+1)),
+  values:(Array.isArray(option&&option.values)?option.values:[]).map(value=>{const isObject=value&&typeof value==='object';
+   return {value:String(isObject?(value.value??''):(value??'')).trim().slice(0,80),priceDelta:litrusMoney(Number(isObject?(value.priceDelta??value.price_delta):0)||0)}})
+   .filter(value=>value.value).slice(0,LITRUS_MAX_OPTION_VALUES)
+ })).filter(option=>option.values.length);
+ const variants=Array.isArray(p.variants)?p.variants:[],legacy=[];
+ for(let n=1;n<=LITRUS_MAX_OPTIONS;n++){
+  const declared=n===1?p.sizes:n===2?p.colors:[];
+  const values=litrusUniqueValues(Array.isArray(declared)&&declared.length?declared:variants.map(variant=>litrusVariantValue(variant,n))).slice(0,LITRUS_MAX_OPTION_VALUES);
+  if(!values.length)continue;
+  const name=(n===1?p.option1_name:n===2?p.option2_name:'')||(variants[0]&&variants[0]['option'+n+'_name'])||(n===1?'Size':n===2?'Color':'Option '+n);
+  legacy.push({name:String(name).slice(0,80),values:values.map(value=>({value,priceDelta:0}))});
+ }
+ return legacy;
+}
+function litrusSavedAttrs(product){
+ return (Array.isArray(product&&product.priced_attributes)?product.priced_attributes:[]).slice(0,LITRUS_MAX_PRICED_ATTRS).map(entry=>({
+  attributeId:String(entry&&(entry.attributeId??entry.attribute_id)||''),
+  name:String(entry&&(entry.attributeName??entry.attribute_name)||'').trim().slice(0,80),
+  values:(Array.isArray(entry&&entry.values)?entry.values:[]).map(value=>({valueId:String(value&&(value.valueId??value.value_id)||''),value:String(value&&(value.value??value.label)||'').trim().slice(0,80),priceDelta:litrusMoney(Number(value&&(value.priceDelta??value.price_delta))||0)})).filter(value=>value.value).slice(0,LITRUS_MAX_OPTION_VALUES)
+ })).filter(entry=>entry.name&&entry.values.length);
+}
+function litrusChoiceRows(kind){return kind==='attr'?editingAttrs:editingOptions}
+function litrusDrawChoicePrices(kind,index,host){
+ const entry=litrusChoiceRows(kind)[index];host.replaceChildren();if(!entry)return;
+ entry.values.forEach((value,valueIndex)=>{
+  const label=document.createElement('label');label.className='edit-choice-price';
+  const text=document.createElement('span');text.textContent=value.value;
+  const input=document.createElement('input');input.inputMode='decimal';input.placeholder='+0';input.value=value.priceDelta===0||value.priceDelta==='0'||value.priceDelta===''?'':String(value.priceDelta);
+  input.setAttribute('aria-label','Price change for '+(entry.name||'option')+': '+value.value);
+  input.addEventListener('input',()=>{entry.values[valueIndex].priceDelta=input.value.trim()});
+  label.append(text,input);host.append(label);
+ });
+}
+function litrusDrawChoices(kind){
+ const list=litrusChoiceRows(kind),host=g(kind==='attr'?'editProdAttrs':'editProdOptions');host.replaceChildren();
+ list.forEach((entry,index)=>{
+  const box=document.createElement('div');box.className='edit-choice';
+  const nameLabel=document.createElement('label');nameLabel.textContent=kind==='attr'?'Attribute':'Option name';
+  const name=document.createElement('input');name.maxLength=80;name.placeholder=kind==='attr'?'e.g. Material':'e.g. Size';name.value=entry.name;name.autocomplete='off';
+  name.addEventListener('input',()=>{entry.name=name.value});nameLabel.append(name);
+  const valuesLabel=document.createElement('label');valuesLabel.textContent='Values, separated by commas';
+  const values=document.createElement('input');values.maxLength=1700;values.placeholder=kind==='attr'?'e.g. Leather, Canvas':'e.g. S, M, L';values.value=entry.values.map(value=>value.value).join(', ');values.autocomplete='off';
+  const prices=document.createElement('div');prices.className='edit-choice-prices';
+  values.addEventListener('input',()=>{
+   const old=new Map(entry.values.map(value=>[value.value.toLocaleLowerCase(),value]));
+   entry.values=litrusUniqueValues(values.value.split(',')).map(value=>{const before=old.get(value.toLocaleLowerCase());return before?{...before,value}:{value,priceDelta:''}});
+   litrusDrawChoicePrices(kind,index,prices);
+  });
+  valuesLabel.append(values);
+  const priceHead=document.createElement('small');priceHead.className='hint';priceHead.textContent='Price change per value (leave empty for no change)';
+  const remove=document.createElement('button');remove.type='button';remove.className='ghost';remove.textContent='Remove';
+  remove.setAttribute('aria-label','Remove '+(entry.name||(kind==='attr'?'attribute price':'option')));
+  remove.onclick=()=>{list.splice(index,1);litrusDrawChoices(kind)};
+  box.append(nameLabel,valuesLabel,priceHead,prices,remove);host.append(box);
+  litrusDrawChoicePrices(kind,index,prices);
+ });
+ g(kind==='attr'?'editProdAddAttr':'editProdAddOption').disabled=list.length>=(kind==='attr'?LITRUS_MAX_PRICED_ATTRS:LITRUS_MAX_OPTIONS);
+}
+// Validates what was typed and merges entries that share a name. Throws the owner's own wording.
+function litrusReadChoiceList(list,kind){
+ const label=kind==='attr'?'attribute price':'option',merged=[],byName=new Map();
+ list.forEach((entry,index)=>{
+  const name=String(entry.name||'').trim().slice(0,80),values=entry.values.filter(value=>String(value.value||'').trim());
+  if(!name&&!values.length)return;
+  if(!name)throw new Error('Give '+label+' '+(index+1)+' a name, or remove it.');
+  if(!values.length)throw new Error('Add values for '+name+', separated by commas, or remove it.');
+  const key=name.toLocaleLowerCase();let target=byName.get(key);
+  if(!target){target={...entry,name,values:[]};byName.set(key,target);merged.push(target)}
+  values.forEach(value=>{
+   const raw=value.priceDelta,delta=raw===''||raw===null||raw===undefined?0:Number(String(raw).replace(/,/g,'').replace(/^\+/,''));
+   if(!Number.isFinite(delta)||Math.abs(delta)>LITRUS_MAX_PRICE_DELTA)throw new Error('Enter a valid price change for '+name+': '+value.value+'.');
+   if(!target.values.some(existing=>existing.value.toLocaleLowerCase()===value.value.toLocaleLowerCase()))target.values.push({...value,priceDelta:litrusMoney(delta)});
+  });
+  if(target.values.length>LITRUS_MAX_OPTION_VALUES)throw new Error(name+' can have up to '+LITRUS_MAX_OPTION_VALUES+' values.');
+ });
+ const max=kind==='attr'?LITRUS_MAX_PRICED_ATTRS:LITRUS_MAX_OPTIONS;
+ if(merged.length>max)throw new Error('A product can have up to '+max+' '+(kind==='attr'?'attribute prices':'options')+'.');
+ return merged;
+}
+// Builds the options, variants and attribute prices to save. Combinations that already existed keep
+// their stock and own price; new ones start with no stock.
+function litrusReadChoices(previous){
+ const options=litrusReadChoiceList(editingOptions,'opt').map(option=>({name:option.name,values:option.values.map(value=>({value:value.value,priceDelta:value.priceDelta}))}));
+ let combos=[[]];options.forEach(option=>{combos=combos.flatMap(prefix=>option.values.map(value=>[...prefix,value.value]))});
+ if(options.length&&combos.length>LITRUS_MAX_COMBINATIONS)throw new Error('These options make '+combos.length+' combinations; the limit is '+LITRUS_MAX_COMBINATIONS+'.');
+ const oldVariants=Array.isArray(previous&&previous.variants)?previous.variants:[];
+ const keyOf=values=>values.map(value=>String(value).toLocaleLowerCase()).join('\u0001');
+ const oldByKey=new Map(oldVariants.map(variant=>[keyOf(options.map((_,index)=>litrusVariantValue(variant,index+1))),variant]));
+ const variants=options.length?combos.map(values=>{
+  const old=oldByKey.get(keyOf(values)),padded=values.slice();while(padded.length<2)padded.push('');
+  const variant={...(old||{}),id:JSON.stringify(padded),price:old&&old.price!=null&&Number.isFinite(Number(old.price))?Number(old.price):null,stock:old?Math.max(0,Math.floor(Number(old.stock)||0)):0};
+  for(let n=1;n<=LITRUS_MAX_OPTIONS;n++){delete variant['option'+n+'_name'];delete variant['option'+n+'_value']}
+  options.forEach((option,index)=>{variant['option'+(index+1)+'_name']=option.name;variant['option'+(index+1)+'_value']=values[index]});
+  variant.size=values[0]??'';variant.color=values[1]??'';
+  return variant;
+ }):[];
+ const loadedAttrs=new Map(litrusSavedAttrs(previous).map(entry=>[entry.name.toLocaleLowerCase(),entry]));
+ const priced_attributes=litrusReadChoiceList(editingAttrs,'attr').map(entry=>{
+  const loaded=loadedAttrs.get(entry.name.toLocaleLowerCase());
+  return {attributeId:loaded?loaded.attributeId:'',attributeName:entry.name,values:entry.values.map(value=>{
+   const loadedValue=loaded&&loaded.values.find(item=>item.value.toLocaleLowerCase()===value.value.toLocaleLowerCase());
+   return {valueId:loadedValue?loadedValue.valueId:'',value:value.value,priceDelta:value.priceDelta};
+  })};
+ });
+ return {options,option1_name:options[0]?options[0].name:'',option2_name:options[1]?options[1].name:'',
+  sizes:options[0]?options[0].values.map(value=>value.value):[],colors:options[1]?options[1].values.map(value=>value.value):[],variants,priced_attributes};
+}
+function litrusChoiceSignature(options,attrs){
+ return JSON.stringify([options.map(option=>[option.name,option.values.map(value=>[value.value,litrusMoney(Number(value.priceDelta)||0)])]),
+  attrs.map(entry=>[entry.name||entry.attributeName,entry.values.map(value=>[value.value,litrusMoney(Number(value.priceDelta)||0)])])]);
+}
+function litrusLoadChoices(product){
+ editingOptions=litrusSavedOptions(product).map(option=>({name:option.name,values:option.values.map(value=>({...value}))}));
+ editingAttrs=litrusSavedAttrs(product);
+ editingChoicesLoaded=litrusChoiceSignature(editingOptions,editingAttrs);
+ litrusDrawChoices('opt');litrusDrawChoices('attr');
+}
+g('editProdAddOption').onclick=()=>{if(editingOptions.length>=LITRUS_MAX_OPTIONS)return;editingOptions.push({name:'',values:[]});litrusDrawChoices('opt');const inputs=g('editProdOptions').querySelectorAll('.edit-choice input');if(inputs.length)inputs[inputs.length-2].focus()};
+g('editProdAddAttr').onclick=()=>{if(editingAttrs.length>=LITRUS_MAX_PRICED_ATTRS)return;editingAttrs.push({attributeId:'',name:'',values:[]});litrusDrawChoices('attr');const inputs=g('editProdAttrs').querySelectorAll('.edit-choice input');if(inputs.length)inputs[inputs.length-2].focus()};
+g('editProdSave').onclick=()=>{const name=g('editProdName').value.trim();if(!name){g('editProdMsg').textContent='Enter a '+(SHOP.offerType==='services'?'service':'product')+' name first.';g('editProdName').focus();return}const duration=Number(g('editProdDuration').value);if(SHOP.offerType==='services'&&(!Number.isSafeInteger(duration)||duration<15||duration>240||duration%15!==0)){g('editProdMsg').textContent='Enter a duration from 15 to 240 minutes in 15-minute increments.';g('editProdDuration').focus();return}let choices=null;if(SHOP.offerType!=='services'){try{const before=editingProductIndex===null?null:prods[editingProductIndex];if(litrusChoiceSignature(litrusReadChoiceList(editingOptions,'opt'),litrusReadChoiceList(editingAttrs,'attr'))!==editingChoicesLoaded)choices={...litrusReadChoices(before),choicesEdited:true}}catch(error){g('editProdMsg').textContent=String(error&&error.message||error);return}}const product={...(editingProductIndex===null?{clientKey:newClientKey()}:prods[editingProductIndex]),name,price:g('editProdPrice').value.trim(),desc:g('editProdDesc').value.trim(),ci:editingCategories.slice(),...litrusEditedPhotoFields(editingProductIndex===null?null:prods[editingProductIndex],editingOriginalImage,editingImage),...(SHOP.offerType==='services'?{duration_minutes:duration}:{}),...(choices||{})};if(editingProductIndex===null)prods.push(product);else prods[editingProductIndex]=product;stagedEditImageId='';editingProductIndex=null;g('productEditor').hidden=true;g('editProdFile').value='';drawProds();read();go()};
 window.litrusSetCraftCatalog=function(payload){
  if(!payload||!Array.isArray(payload.categories)||!Array.isArray(payload.products)||
     payload.categories.length>MAX_CATEGORIES||payload.products.length>MAX_PRODUCTS){
@@ -7430,7 +7567,9 @@ window.litrusSetCraftCatalog=function(payload){
    booking_enabled:product.booking_enabled===true||product.booking_enabled===1,
    duration_minutes:Number(product.duration_minutes)||60,
    stock:Number(product.stock)||0,
-   // Shown on the product page while designing; Litrus never edits them, Craft keeps the originals.
+   // Shown on the product page and edited in the product editor. Only a product whose options were changed
+   // there sends them back (choicesEdited); every other product keeps Craft's originals untouched.
+   option1_name:String(product.option1_name||''),option2_name:String(product.option2_name||''),
    options:Array.isArray(product.options)?product.options.slice(0,4):[],
    variants:Array.isArray(product.variants)?product.variants.slice(0,100):[],
    priced_attributes:Array.isArray(product.priced_attributes)?product.priced_attributes.slice(0,5):[],
@@ -7481,6 +7620,8 @@ window.litrusGetCraftPublishPayload=function(){
    booking_enabled:product.booking_enabled===true||product.booking_enabled===1,
    ...(SHOP.offerType==='services'?{duration_minutes:Number(product.duration_minutes)||60}:{}),
    stock:Number(product.stock)||0,
+   ...(product.choicesEdited?{options:product.options||[],option1_name:product.option1_name||'',option2_name:product.option2_name||'',
+    sizes:product.sizes||[],colors:product.colors||[],variants:product.variants||[],priced_attributes:product.priced_attributes||[]}:{}),
    category_names:(product.ci||[]).map(index=>SHOP.cats[index]).filter(Boolean)
   })).concat(hiddenCraftProducts.map(product=>JSON.parse(JSON.stringify(product))))
  };
