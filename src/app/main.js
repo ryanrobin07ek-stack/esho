@@ -14,6 +14,7 @@ import { renderWebsiteAdditions, bindWebsiteAdditions } from '../screens/craft/w
 import { splitShopScreen } from '../screens/main-store/split-shop.js';
 import { mainStoreProductsScreen, mainStoreProductsEvents } from '../screens/main-store/products.js';
 import { mainStoreCategoriesScreen, mainStoreCategoriesEvents } from '../screens/main-store/categories.js';
+import { mainStoreManageScreen } from '../screens/main-store/manage.js';
 
 // Module scope keeps these names private, as the old IIFE wrapper did; what screen and shell
 // modules need is exported at the end.
@@ -3022,18 +3023,7 @@ export const StudioRenderers = {
   ...mainStoreCategoriesScreen,
 
 
-  renderMainStoreManagement(path, snapshot) {
-    const categoryTab = path.endsWith("/categories");
-    const productsPath = "/store/manage/products";
-    const categoriesPath = "/store/manage/categories";
-    return `<nav class="main-store-management-tabs" aria-label="Store management">
-    <a href="${productsPath}" data-route="${productsPath}" ${categoryTab ? "" : 'class="is-active" aria-current="page"'}>Products</a>
-    <a href="${categoriesPath}" data-route="${categoriesPath}" ${categoryTab ? 'class="is-active" aria-current="page"' : ""}>Categories</a>
-    </nav>
-    <section class="main-store-management-content" aria-live="polite">
-    ${categoryTab ? this.renderMainStoreCategories(snapshot) : this.renderMainStoreProductManagement(snapshot)}
-    </section>`;
-  },
+  ...mainStoreManageScreen,
 
   ...mainStoreCategoriesEvents,
 
