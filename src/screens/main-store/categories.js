@@ -17,6 +17,7 @@ export const mainStoreCategoriesScreen = {
     }
     return [...categories.values()].sort((a, b) => a.name.localeCompare(b.name));
   },
+
   renderMainStoreCategories(snapshot) {
     const categories = this.getMainStoreCategoryRecords(snapshot);
     const rows = categories.map((category, index) => {

@@ -154,6 +154,7 @@ export const newStoreDraftSave = {
   saveWebsiteBuilderDraft(draft) {
     window.localStorage.setItem("ESHOP_NEW_WEBSITE_DRAFT_V1", JSON.stringify(draft));
   },
+
   async resetWebsiteBuilderDraft() {
     window.localStorage.removeItem("ESHOP_NEW_WEBSITE_DRAFT_V1");
     window.localStorage.removeItem(WEBSITE_BUILDER_DRAFT_SYNC_KEY);

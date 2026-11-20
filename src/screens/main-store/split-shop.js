@@ -57,6 +57,7 @@ export const splitShopScreen = {
       </article>
     </section>`;
   },
+
   bindSplitShopEvents(snapshot, path) {
     const container = document.getElementById("store-workspace-content");
     if (!container) return;

@@ -3024,7 +3024,6 @@ export const StudioRenderers = {
 
   ...mainStoreCategoriesScreen,
 
-
   ...mainStoreManageScreen,
 
   ...mainStoreCategoriesEvents,
@@ -6993,7 +6992,6 @@ export const StudioRenderers = {
   ...websiteThemesPicker,
 
   ...newStoreDraftSave,
-
 
   ...websiteThemeScreen,
 

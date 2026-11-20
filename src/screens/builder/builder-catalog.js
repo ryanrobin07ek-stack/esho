@@ -13,11 +13,13 @@ export const builderCatalogBridge = {
       appearance: this.getStudioAppearance()
     };
   },
+
   async persistBuilderCatalogMutation(mutation) {
     const value = mutation();
     await window.ShopSQLite.flush();
     return { value, catalog: this.getBuilderCatalogSnapshot() };
   },
+
   installBuilderSqliteBridge() {
     const persist = mutation => this.persistBuilderCatalogMutation(mutation);
     window.EshopBuilderSqlite = {
@@ -69,6 +71,7 @@ export const litrusMixerCatalog = {
     const updated = html.replace(snapshotMatch[0], `var SPD=${serialized};\n${snapshotMatch[2]}function SPRT`);
     return updated.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapedName}</title>`);
   },
+
   async saveLitrusMixerCatalog(input, isDraftEditor, expectedTenantId) {
     const data = input?.catalog;
     if (!data || !Array.isArray(data.categories) || !Array.isArray(data.products) ||
