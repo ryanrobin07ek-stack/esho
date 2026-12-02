@@ -17,3 +17,8 @@ android/app/src/main/java/com/eshop/*
 !android/app/src/main/java/com/eshop/atelier/
 android/app/src/main/java/com/eshop/atelier/*
 !android/app/src/main/java/com/eshop/atelier/ProductCutoutPlugin.kt
+
+# build output and old agent copies (regenerable)
+release-apk/
+.claude/worktrees/
+android/app/build/
